@@ -1,0 +1,17 @@
+{
+  "comment": "Drop this into ~/.claude/settings.json (or .claude/settings.json in a project) to run agent-airlock before every tool call. Adjust the command path to where you cloned the repo. The matcher fires on the tools that can read data, ingest untrusted content, or reach the network.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Grep|Write|Edit|WebFetch|WebSearch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -m airlock.hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "comment": "agent-airlock policy. Copy to ~/.agent-airlock/policy.json to customize, or point AGENT_AIRLOCK_POLICY at your own file. Version-control it.",
+  "mode": "block",
+  "project_is_untrusted": true,
+  "allowed_egress_hosts": [
+    "localhost",
+    "127.0.0.1",
+    "api.anthropic.com",
+    "github.com",
+    "raw.githubusercontent.com",
+    "pypi.org",
+    "files.pythonhosted.org",
+    "registry.npmjs.org"
+  ]
+}
